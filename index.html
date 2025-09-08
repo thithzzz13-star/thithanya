@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Cultural Activities & Stage Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #4a90e2;
+        }
+
+        .portfolio {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .filters {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .filters button {
+            margin: 5px;
+            padding: 10px 20px;
+            border: none;
+            background-color: #4a90e2;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .filters button:hover {
+            background-color: #357ab7;
+        }
+
+        .items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .item {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .item:hover {
+            transform: scale(1.02);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.9em;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>My Cultural Activities & Stage Participation</h1>
+    </header>
+
+    <section class="portfolio">
+        <div class="filters">
+            <button onclick="filterItems('all')">All</button>
+            <button onclick="filterItems('cultural')">Cultural Activities</button>
+            <button onclick="filterItems('stage')">Stage Participation</button>
+        </div>
+
+        <div class="items">
+            <div class="item cultural">
+                <h3>Dance Performance</h3>
+                <p>Participated in inter-college dance competition.</p>
+            </div>
+
+            <div class="item stage">
+                <h3>Drama Play</h3>
+                <p>Acted as lead in college drama festival.</p>
+            </div>
+
+            <div class="item cultural">
+                <h3>Music Competition</h3>
+                <p>Won 2nd prize in singing contest.</p>
+            </div>
+
+            <div class="item stage">
+                <h3>Public Speaking</h3>
+                <p>Delivered speech in national-level seminar.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 My Cultural Portfolio</p>
+    </footer>
+
+    <script>
+        function filterItems(category) {
+            const items = document.querySelectorAll('.item');
+
+            items.forEach(item => {
+                if (category === 'all') {
+                    item.style.display = 'block';
+                } else {
+                    if (item.classList.contains(category)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
